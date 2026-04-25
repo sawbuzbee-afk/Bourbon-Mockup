@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blackwood Reserve — Aged 12 Years</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a25f;--gold-light:#e8c278;--cream:#f4e8d0;--bg:#0a0604;--bg2:#0f0804;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{background:var(--bg);color:var(--cream);overflow-x:hidden;font-family:'DM Sans',sans-serif;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:998;}
+.eyebrow{font-size:.72rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.9rem;}
+.fu{opacity:0;transform:translateY(26px);}
+
+/* ══ LOADING ══ */
+#loading{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;transition:opacity 1s ease;}
+#loading.hidden{opacity:0;pointer-events:none;}
+.load-brand{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);}
+.load-bar{width:120px;height:1px;background:rgba(201,162,95,.2);position:relative;overflow:hidden;}
+.load-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:loadbar 1.8s ease-in-out infinite;}
+@keyframes loadbar{to{left:100%;}}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;padding:1.4rem 6vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(10,6,4,.88),transparent);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);}
+.cart-trigger{display:flex;align-items:center;gap:.6rem;background:none;border:1px solid rgba(201,162,95,.35);color:var(--cream);padding:.55rem 1.3rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;}
+.cart-trigger:hover{background:rgba(201,162,95,.1);border-color:var(--gold);}
+.cart-trigger svg{width:15px;height:15px;flex-shrink:0;}
+#cart-badge{background:var(--gold);color:var(--bg);border-radius:50%;width:19px;height:19px;font-size:.65rem;font-weight:600;display:flex;align-items:center;justify-content:center;}
+
+/* ══ GLOW ══ */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 55% 45% at 28% 18%,rgba(201,162,95,.09),transparent),radial-gradient(ellipse 40% 55% at 72% 78%,rgba(130,85,35,.07),transparent);}
+
+/* ══ EXPANSION HERO ══ */
+#hero-bg{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity;}
+#hero-bg img{width:100%;height:100%;object-fit:cover;filter:blur(24px) brightness(.35);transform:scale(1.08);}
+#media-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;overflow:hidden;will-change:width,height,border-radius;}
+#media-box video{width:100%;height:100%;object-fit:cover;display:block;transform:translateZ(0);}
+#media-darken{position:absolute;inset:0;background:rgba(0,0,0,.35);pointer-events:none;will-change:opacity;}
+#hero-title{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;text-align:center;pointer-events:none;width:100%;padding:0 4vw;}
+#title-l,#title-r{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,6.5rem);line-height:1.04;letter-spacing:-.02em;color:var(--cream);will-change:transform;}
+#title-r em{font-style:italic;color:var(--gold-light);}
+#hero-sub{position:fixed;bottom:2.2rem;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:0 8vw;pointer-events:none;}
+#hero-tagline{font-size:.72rem;letter-spacing:.48em;text-transform:uppercase;color:var(--gold);will-change:transform,opacity;}
+#scroll-hint-text{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(244,232,208,.45);will-change:transform,opacity;}
+#scroll-pulse{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);z-index:10;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:.5rem;will-change:opacity;}
+#scroll-pulse .sp-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:drip 2.2s ease-in-out infinite;}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top;}49%{transform:scaleY(1);transform-origin:top;}50%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+#hero-spacer{height:100vh;}
+
+/* ══ STATS BAR ══ */
+.stats-bar{
+  position:relative;z-index:20;
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:0;
+  background:linear-gradient(to right,transparent,rgba(201,162,95,.06),transparent);
+  border-top:1px solid rgba(201,162,95,.15);
+  border-bottom:1px solid rgba(201,162,95,.15);
+  padding:2.5rem 6vw;
+}
+.stat{text-align:center;padding:1rem 3rem;flex:1;min-width:140px;}
+.stat-num{display:block;font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);line-height:1;}
+.stat-lbl{display:block;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,232,208,.4);margin-top:.4rem;}
+.stat-div{width:1px;height:40px;background:rgba(201,162,95,.18);align-self:center;flex-shrink:0;}
+@media(max-width:640px){.stat-div{display:none;}.stat{min-width:50%;border-bottom:1px solid rgba(201,162,95,.08);}}
+
+/* ══ SHOP ══ */
+#shop{position:relative;z-index:20;padding:5vh 6vw 10vh;background:var(--bg);border-top:1px solid rgba(201,162,95,.15);}
+.shop-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;margin-bottom:3.5rem;}
+.shop-head .left h2{font-size:clamp(2.4rem,4.5vw,4.5rem);line-height:1;}
+.shop-head .right{max-width:250px;font-size:.88rem;color:rgba(244,232,208,.42);line-height:1.75;text-align:right;}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.p-card{display:flex;flex-direction:column;border:1px solid rgba(201,162,95,.13);background:linear-gradient(165deg,#120a06,#0c0402);overflow:hidden;cursor:pointer;transition:border-color .4s,box-shadow .4s,transform .55s cubic-bezier(.16,1,.3,1);opacity:0;transform:translateY(28px);}
+.p-card:hover{border-color:rgba(201,162,95,.38);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,95,.1) inset;transform:translateY(-10px) !important;}
+.p-thumb{position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,#1f1008 0%,#080402 100%);overflow:hidden;}
+.p-thumb::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(201,162,95,.1),transparent 65%);opacity:0;transition:opacity .4s;}
+.p-card:hover .p-thumb::after{opacity:1;}
+.p-thumb img{width:58%;height:88%;object-fit:contain;filter:drop-shadow(0 16px 32px rgba(0,0,0,.7));transition:transform .7s cubic-bezier(.16,1,.3,1);}
+.p-card:hover .p-thumb img{transform:translateY(-8px) scale(1.04);}
+.badge{position:absolute;top:.85rem;left:.85rem;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;padding:.24rem .65rem;font-weight:600;}
+.badge-rare{background:var(--gold);color:var(--bg);}
+.badge-col{background:transparent;border:1px solid var(--gold);color:var(--gold);}
+.badge-small{background:rgba(201,162,95,.15);border:1px solid rgba(201,162,95,.35);color:var(--gold);}
+.badge-classic{background:rgba(244,232,208,.07);border:1px solid rgba(244,232,208,.2);color:rgba(244,232,208,.6);}
+.badge-award{background:rgba(232,194,120,.12);border:1px solid rgba(232,194,120,.4);color:var(--gold-light);}
+.p-stars{position:absolute;bottom:.85rem;right:.85rem;display:flex;gap:2px;}
+.p-stars span{font-size:.55rem;color:var(--gold);opacity:.7;}
+.p-info{padding:1.25rem 1.25rem 1.4rem;flex:1;display:flex;flex-direction:column;}
+.p-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.15;margin-bottom:.3rem;}
+.p-desc{font-size:.77rem;line-height:1.65;color:rgba(244,232,208,.45);flex:1;margin-bottom:1rem;}
+.p-price-row{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.p-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);}
+.p-vol{font-size:.68rem;letter-spacing:.15em;color:rgba(244,232,208,.3);text-transform:uppercase;}
+.p-btns{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.btn-view,.btn-cart{padding:.55rem .4rem;font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;border:none;}
+.btn-view{background:transparent;border:1px solid rgba(201,162,95,.35);color:rgba(244,232,208,.75);}
+.btn-view:hover{border-color:var(--gold);color:var(--cream);}
+.btn-cart{position:relative;overflow:hidden;background:rgba(201,162,95,.12);border:1px solid rgba(201,162,95,.5);color:var(--cream);}
+.btn-cart::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.16,1,.3,1);}
+.btn-cart:hover::before{transform:scaleX(1);}
+.btn-cart:hover{border-color:var(--gold);}
+.btn-cart span{position:relative;z-index:1;transition:color .3s;}
+.btn-cart:hover span{color:var(--bg);}
+
+/* ══ BRAND STORY ══ */
+.brand-story{
+  position:relative;z-index:20;
+  padding:10vh 6vw;
+  background:var(--bg2);
+  border-top:1px solid rgba(201,162,95,.1);
+  overflow:hidden;
+}
+.brand-story::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,95,.06),transparent 70%);pointer-events:none;}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.story-text .eyebrow{margin-bottom:1rem;}
+.story-text h2{font-size:clamp(2.2rem,4vw,4rem);line-height:1.08;margin-bottom:2rem;}
+.story-text p{font-size:.95rem;line-height:1.9;color:rgba(244,232,208,.58);margin-bottom:1.25rem;}
+.story-sig{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(201,162,95,.15);}
+.sig-name{display:block;font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:.25rem;}
+.sig-title{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,232,208,.4);}
+.story-img-wrap{position:relative;}
+.story-img-wrap img{width:100%;height:520px;object-fit:cover;object-position:center top;border:1px solid rgba(201,162,95,.15);}
+.story-img-label{margin-top:1rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,232,208,.3);text-align:center;}
+.story-badge-float{
+  position:absolute;bottom:-1.5rem;left:-1.5rem;
+  width:110px;height:110px;border-radius:50%;
+  background:var(--bg);border:1px solid rgba(201,162,95,.3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;
+}
+.story-badge-float .yr{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);line-height:1;}
+.story-badge-float .yr-lbl{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(244,232,208,.4);}
+
+/* ══ PRESS BAR ══ */
+.press-bar{
+  position:relative;z-index:20;
+  padding:3.5rem 6vw;
+  background:var(--bg2);
+  border-top:1px solid rgba(201,162,95,.09);
+  border-bottom:1px solid rgba(201,162,95,.09);
+  display:flex;flex-direction:column;align-items:center;gap:2rem;
+}
+.press-label{font-size:.68rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(244,232,208,.3);}
+.press-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3rem;}
+.press-logos span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;letter-spacing:.12em;
+  color:rgba(244,232,208,.22);
+  text-transform:uppercase;
+  transition:color .3s;cursor:default;
+  font-style:italic;
+}
+.press-logos span:hover{color:rgba(244,232,208,.5);}
+
+/* ══ REVIEWS ══ */
+.reviews-section{
+  position:relative;z-index:20;
+  padding:10vh 6vw;
+  background:var(--bg);
+  border-top:1px solid rgba(201,162,95,.1);
+}
+.reviews-head{display:grid;grid-template-columns:1fr auto;align-items:start;gap:3rem;margin-bottom:4rem;}
+.reviews-head h2{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;}
+.overall-rating{display:flex;align-items:center;gap:1.5rem;background:rgba(201,162,95,.06);border:1px solid rgba(201,162,95,.15);padding:1.25rem 1.75rem;}
+.big-score{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold);line-height:1;}
+.stars-row{color:var(--gold);font-size:.9rem;letter-spacing:.1em;margin-bottom:.3rem;}
+.review-count{font-size:.72rem;color:rgba(244,232,208,.38);letter-spacing:.08em;}
+/* Rating bar chart */
+.rating-bars{display:flex;flex-direction:column;gap:.45rem;margin-bottom:3rem;}
+.rb{display:flex;align-items:center;gap:.75rem;font-size:.75rem;color:rgba(244,232,208,.45);}
+.rb-track{flex:1;height:4px;background:rgba(244,232,208,.08);border-radius:2px;overflow:hidden;}
+.rb-fill{height:100%;background:var(--gold);border-radius:2px;}
+.rb-pct{min-width:28px;text-align:right;}
+/* Cards */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.review-card{
+  border:1px solid rgba(201,162,95,.12);
+  background:linear-gradient(160deg,#110807,#0c0402);
+  padding:1.75rem;
+}
+.rc-stars{color:var(--gold);font-size:.8rem;letter-spacing:.08em;margin-bottom:1rem;}
+.rc-body{font-size:.88rem;line-height:1.75;color:rgba(244,232,208,.6);margin-bottom:1.25rem;font-style:italic;}
+.rc-body::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);opacity:.4;display:block;line-height:.5;margin-bottom:.5rem;}
+.rc-meta{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid rgba(201,162,95,.1);}
+.rc-name{font-family:'Cormorant Garamond',serif;font-size:1rem;}
+.rc-product{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,232,208,.3);}
+.rc-verified{font-size:.62rem;letter-spacing:.1em;color:var(--gold);opacity:.7;}
+
+/* ══ TASTING GUIDE ══ */
+.tasting-section{
+  position:relative;z-index:20;
+  padding:10vh 6vw;
+  background:var(--bg2);
+  border-top:1px solid rgba(201,162,95,.1);
+  overflow:hidden;
+}
+.tasting-section::before{content:'';position:absolute;bottom:-300px;left:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,95,.05),transparent 70%);pointer-events:none;}
+.tasting-head{text-align:center;margin-bottom:5rem;}
+.tasting-head h2{font-size:clamp(2.2rem,4vw,3.8rem);margin-bottom:1rem;}
+.tasting-head p{font-size:.95rem;color:rgba(244,232,208,.45);max-width:500px;margin:0 auto;line-height:1.8;}
+.tasting-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+.t-step{text-align:center;padding:2rem 1.5rem;border:1px solid rgba(201,162,95,.1);position:relative;}
+.t-step::before{content:attr(data-num);position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);font-size:.62rem;letter-spacing:.2em;font-weight:600;padding:.2rem .7rem;}
+.t-icon{font-size:2rem;margin:1.5rem 0 1rem;display:block;}
+.t-step h3{font-size:1.4rem;margin-bottom:.75rem;}
+.t-step p{font-size:.82rem;line-height:1.7;color:rgba(244,232,208,.48);}
+.t-notes{margin-top:.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;}
+.t-note{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(201,162,95,.25);color:var(--gold);padding:.18rem .55rem;}
+
+/* ══ FAQ ══ */
+.faq-section{
+  position:relative;z-index:20;
+  padding:10vh 6vw;
+  background:var(--bg);
+  border-top:1px solid rgba(201,162,95,.1);
+}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.faq-intro h2{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;margin-bottom:1.25rem;}
+.faq-intro p{font-size:.92rem;line-height:1.8;color:rgba(244,232,208,.48);margin-bottom:2rem;}
+.faq-contact{display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(201,162,95,.3);padding:.7rem 1.4rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);cursor:pointer;background:none;font-family:'DM Sans',sans-serif;transition:all .3s;}
+.faq-contact:hover{background:rgba(201,162,95,.08);border-color:var(--gold);}
+.faq-items{display:flex;flex-direction:column;gap:0;}
+.faq-item{border-bottom:1px solid rgba(201,162,95,.12);}
+.faq-q{
+  width:100%;text-align:left;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 0;
+  background:none;border:none;color:var(--cream);cursor:pointer;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--gold);}
+.faq-icon{font-size:1.2rem;color:var(--gold);transition:transform .35s;flex-shrink:0;line-height:1;margin-left:1rem;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.16,1,.3,1),padding .4s;
+  font-size:.88rem;line-height:1.8;color:rgba(244,232,208,.52);
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.25rem;}
+
+/* ══ NEWSLETTER ══ */
+.newsletter-section{
+  position:relative;z-index:20;
+  padding:10vh 6vw;
+  background:var(--bg2);
+  border-top:1px solid rgba(201,162,95,.1);
+  overflow:hidden;
+  text-align:center;
+}
+.newsletter-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,162,95,.07),transparent);pointer-events:none;}
+.nl-inner{position:relative;max-width:580px;margin:0 auto;}
+.nl-inner .eyebrow{justify-content:center;display:flex;}
+.nl-inner h2{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;margin-bottom:1rem;}
+.nl-inner p{font-size:.92rem;color:rgba(244,232,208,.45);line-height:1.8;margin-bottom:2.5rem;}
+.nl-form{display:flex;gap:0;max-width:440px;margin:0 auto 1rem;}
+.nl-input{
+  flex:1;padding:.85rem 1.25rem;
+  background:rgba(244,232,208,.04);
+  border:1px solid rgba(201,162,95,.25);
+  border-right:none;
+  color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.85rem;
+  outline:none;transition:border-color .3s;
+}
+.nl-input::placeholder{color:rgba(244,232,208,.3);}
+.nl-input:focus{border-color:rgba(201,162,95,.55);}
+.nl-btn{padding:.85rem 1.6rem;background:var(--gold);color:var(--bg);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background .3s;white-space:nowrap;}
+.nl-btn:hover{background:var(--gold-light);}
+.nl-note{font-size:.68rem;color:rgba(244,232,208,.25);letter-spacing:.1em;}
+.nl-social{display:flex;justify-content:center;gap:1.25rem;margin-top:2.5rem;}
+.nl-social a{
+  width:40px;height:40px;border:1px solid rgba(201,162,95,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(244,232,208,.4);text-decoration:none;font-size:.72rem;
+  letter-spacing:.05em;transition:all .3s;
+}
+.nl-social a:hover{border-color:var(--gold);color:var(--gold);}
+.nl-success{display:none;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);}
+
+/* ══ MODAL ══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:300;opacity:0;pointer-events:none;transition:opacity .38s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);padding:2rem;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:linear-gradient(145deg,#160a05,#0e0502);border:1px solid rgba(201,162,95,.22);display:grid;grid-template-columns:1fr 1fr;max-width:820px;width:100%;max-height:90vh;overflow:hidden;transform:scale(.94) translateY(16px);transition:transform .42s cubic-bezier(.16,1,.3,1);position:relative;}
+.modal-overlay.open .modal{transform:none;}
+.modal-img{background:radial-gradient(ellipse at 50% 55%,#231108,#080402);display:flex;align-items:center;justify-content:center;padding:3rem 2rem;}
+.modal-img img{width:100%;max-height:420px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.8));}
+.modal-info{padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;}
+.modal-info .badge{position:static;margin-bottom:1.25rem;display:inline-block;}
+.modal-info h3{font-size:2rem;line-height:1.1;margin-bottom:.5rem;}
+.modal-info .m-price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);margin-bottom:1rem;}
+.modal-info p{font-size:.88rem;line-height:1.8;color:rgba(244,232,208,.55);margin-bottom:1.5rem;}
+.modal-specs{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.75rem;}
+.modal-spec{display:flex;justify-content:space-between;font-size:.75rem;padding:.4rem 0;border-bottom:1px solid rgba(201,162,95,.08);}
+.modal-spec .k{color:rgba(244,232,208,.4);letter-spacing:.1em;text-transform:uppercase;}
+.modal-spec .v{color:var(--cream);}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:rgba(244,232,208,.4);font-size:1.3rem;cursor:pointer;padding:.4rem;transition:color .2s;}
+.modal-close:hover{color:var(--cream);}
+.modal-add-cart{width:100%;padding:.85rem;background:var(--gold);color:var(--bg);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;transition:background .3s,transform .18s;}
+.modal-add-cart:hover{background:var(--gold-light);transform:translateY(-2px);}
+
+/* ══ CART ══ */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;opacity:0;pointer-events:none;transition:opacity .38s;backdrop-filter:blur(5px);}
+.overlay.open{opacity:1;pointer-events:all;}
+.drawer{position:fixed;top:0;right:0;width:400px;max-width:96vw;height:100dvh;background:#0f0704;border-left:1px solid rgba(201,162,95,.18);z-index:201;transform:translateX(100%);transition:transform .52s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;}
+.drawer.open{transform:translateX(0);}
+.d-head{padding:1.75rem 1.75rem 1.5rem;border-bottom:1px solid rgba(201,162,95,.12);display:flex;justify-content:space-between;align-items:center;}
+.d-head h3{font-size:1.5rem;letter-spacing:.04em;}
+.d-close{background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer;padding:.4rem;opacity:.5;transition:opacity .2s;line-height:1;}
+.d-close:hover{opacity:1;}
+.d-body{flex:1;overflow-y:auto;padding:1.25rem 1.75rem;display:flex;flex-direction:column;gap:1rem;}
+.d-body::-webkit-scrollbar{width:3px;}
+.d-body::-webkit-scrollbar-thumb{background:rgba(201,162,95,.25);}
+.d-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(244,232,208,.28);gap:.8rem;padding:4rem 0;text-align:center;}
+.d-empty svg{width:38px;height:38px;opacity:.28;}
+.d-empty p{font-size:.82rem;letter-spacing:.08em;line-height:1.7;}
+.ci{display:grid;grid-template-columns:54px 1fr 26px;gap:.8rem;align-items:start;padding:.85rem 0;border-bottom:1px solid rgba(201,162,95,.08);animation:ciIn .28s ease;}
+@keyframes ciIn{from{opacity:0;transform:translateX(12px);}to{opacity:1;transform:none;}}
+.ci-img{aspect-ratio:1;background:#1a0d08;border:1px solid rgba(201,162,95,.14);display:flex;align-items:center;justify-content:center;}
+.ci-img img{width:76%;height:76%;object-fit:contain;}
+.ci-name{font-family:'Cormorant Garamond',serif;font-size:1rem;margin-bottom:.2rem;line-height:1.2;}
+.ci-price{font-size:.78rem;color:var(--gold);margin-bottom:.45rem;}
+.ci-qty{display:flex;align-items:center;gap:.35rem;}
+.ci-qty button{width:22px;height:22px;background:rgba(201,162,95,.12);border:1px solid rgba(201,162,95,.28);color:var(--cream);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.ci-qty button:hover{background:rgba(201,162,95,.28);}
+.ci-qty .n{font-size:.85rem;min-width:18px;text-align:center;}
+.ci-rm{background:none;border:none;color:rgba(244,232,208,.25);cursor:pointer;font-size:1rem;padding:.2rem;transition:color .2s;align-self:flex-start;}
+.ci-rm:hover{color:rgba(244,232,208,.72);}
+.d-foot{padding:1.5rem 1.75rem 2rem;border-top:1px solid rgba(201,162,95,.12);}
+.d-row{display:flex;justify-content:space-between;font-size:.8rem;color:rgba(244,232,208,.48);margin-bottom:.55rem;}
+.d-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:.8rem;margin-top:.35rem;border-top:1px solid rgba(201,162,95,.12);margin-bottom:1.5rem;}
+.d-total .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;}
+.d-total .amt{font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--gold);}
+.btn-checkout{width:100%;padding:.9rem;background:var(--gold);color:var(--bg);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;transition:background .3s,transform .18s;}
+.btn-checkout:hover{background:var(--gold-light);transform:translateY(-2px);}
+.d-note{text-align:center;margin-top:.9rem;font-size:.65rem;color:rgba(244,232,208,.22);letter-spacing:.1em;}
+
+/* ══ FOOTER ══ */
+footer{padding:5rem 6vw 3rem;border-top:1px solid rgba(201,162,95,.09);}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;margin-bottom:3.5rem;}
+.f-brand{font-family:'Cormorant Garamond',serif;font-size:.95rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;}
+.f-desc{font-size:.8rem;color:rgba(244,232,208,.36);line-height:1.8;}
+.f-h{font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.f-links a{font-size:.8rem;color:rgba(244,232,208,.42);text-decoration:none;transition:color .2s;}
+.f-links a:hover{color:var(--cream);}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid rgba(201,162,95,.08);font-size:.68rem;color:rgba(244,232,208,.2);letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap;gap:1rem;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){.p-grid{grid-template-columns:repeat(2,1fr);}.tasting-steps{grid-template-columns:repeat(2,1fr);}.reviews-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){
+  .shop-head{grid-template-columns:1fr;}.shop-head .right{text-align:left;max-width:none;}
+  .story-grid{grid-template-columns:1fr;}.story-img-wrap img{height:300px;}
+  .story-badge-float{display:none;}
+  .faq-grid{grid-template-columns:1fr;}
+  .reviews-head{grid-template-columns:1fr;}
+  .modal{grid-template-columns:1fr;}.modal-img{display:none;}
+  .f-grid{grid-template-columns:1fr 1fr;gap:2.5rem;}
+}
+@media(max-width:640px){
+  .p-grid{grid-template-columns:1fr;}
+  .tasting-steps{grid-template-columns:1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .nl-form{flex-direction:column;}.nl-input{border-right:1px solid rgba(201,162,95,.25);border-bottom:none;}
+  .f-grid{grid-template-columns:1fr;}
+  .f-bottom{flex-direction:column;text-align:center;}
+  #hero-title{padding:0 6vw;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOADING ══════════════════════════════════════ -->
+<div id="loading">
+  <div class="load-brand">Blackwood Reserve</div>
+  <div class="load-bar"></div>
+</div>
+
+<!-- ══ NAV ══════════════════════════════════════════ -->
+<nav>
+  <div class="nav-brand">Blackwood Reserve</div>
+  <button class="cart-trigger" id="cart-open">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    Cart <span id="cart-badge">0</span>
+  </button>
+</nav>
+
+<div class="glow"></div>
+
+<!-- ══ FIXED HERO LAYERS ═════════════════════════════ -->
+<div id="hero-bg"><img src="images/2.jpg" alt=""></div>
+<div id="media-box">
+  <video id="bottle-video" src="video/Bourbon_bottle_falling_202604250926.mp4"
+         autoplay muted loop playsinline disablepictureinpicture preload="auto"></video>
+  <div id="media-darken"></div>
+</div>
+<div id="hero-title">
+  <span id="title-l">Aged in Oak.</span>
+  <span id="title-r"><em>Poured</em> in Gold.</span>
+</div>
+<div id="hero-sub">
+  <span id="hero-tagline">Blackwood Reserve · Est. 1887</span>
+  <span id="scroll-hint-text">Scroll to Expand</span>
+</div>
+<div id="scroll-pulse"><div class="sp-line"></div></div>
+<div id="hero-spacer"></div>
+
+<!-- ══ STATS BAR ════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stat fu">
+    <span class="stat-num">1887</span>
+    <span class="stat-lbl">Est. Kentucky</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat fu">
+    <span class="stat-num">2,400+</span>
+    <span class="stat-lbl">Barrels Aged</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat fu">
+    <span class="stat-num">14,800+</span>
+    <span class="stat-lbl">Happy Customers</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat fu">
+    <span class="stat-num">4.9 ★</span>
+    <span class="stat-lbl">Average Rating</span>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat fu">
+    <span class="stat-num">50</span>
+    <span class="stat-lbl">States We Ship To</span>
+  </div>
+</div>
+
+<!-- ══ SHOP ════════════════════════════════════════ -->
+<section id="shop">
+  <div class="shop-head fu">
+    <div class="left">
+      <span class="eyebrow">The Collection</span>
+      <h2>Featured Bourbon<br>Collection</h2>
+    </div>
+    <p class="right">From everyday sippers to the rarest pours. Each bottle curated for the discerning palate.</p>
+  </div>
+  <div class="p-grid" id="p-grid"></div>
+</section>
+
+<!-- ══ BRAND STORY ══════════════════════════════════ -->
+<section class="brand-story">
+  <div class="story-grid">
+    <div class="story-text fu">
+      <span class="eyebrow">Our Heritage</span>
+      <h2>Born in the hills of<br>Kentucky, 1887.</h2>
+      <p>Elias Blackwood settled in the limestone-rich hills of central Kentucky with one purpose: to make bourbon the way nature intended. No shortcuts. No compromise. Just time, oak, and water drawn from the same underground spring his great-grandfather first discovered.</p>
+      <p>Four generations later, every drop of Blackwood Reserve passes through the same charred barrels, the same limestone-filtered water, and the same meticulous eye for quality that Elias demanded of himself and every man who worked his land.</p>
+      <p>We don't rush time. We respect it.</p>
+      <div class="story-sig">
+        <span class="sig-name">Charles Blackwood IV</span>
+        <span class="sig-title">Master Distiller · Bardstown, Kentucky</span>
+      </div>
+    </div>
+    <div class="story-img-wrap fu">
+      <img src="images/2.jpg" alt="Blackwood Reserve">
+      <div class="story-img-label">Blackwood Reserve · Est. 1887 · Bardstown, KY</div>
+      <div class="story-badge-float">
+        <span class="yr">136</span>
+        <span class="yr-lbl">Years of<br>Craft</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRESS BAR ════════════════════════════════════ -->
+<div class="press-bar">
+  <p class="press-label">As featured in</p>
+  <div class="press-logos">
+    <span>Wine Spectator</span>
+    <span>Whisky Advocate</span>
+    <span>Forbes</span>
+    <span>Robb Report</span>
+    <span>The New York Times</span>
+    <span>Eater</span>
+  </div>
+</div>
+
+<!-- ══ REVIEWS ══════════════════════════════════════ -->
+<section class="reviews-section">
+  <div class="reviews-head fu">
+    <div>
+      <span class="eyebrow">Customer Reviews</span>
+      <h2>What our community says.</h2>
+      <!-- Rating distribution bars -->
+      <div class="rating-bars" style="margin-top:1.5rem;max-width:300px;">
+        <div class="rb"><span>5★</span><div class="rb-track"><div class="rb-fill" style="width:68%"></div></div><span class="rb-pct">68%</span></div>
+        <div class="rb"><span>4★</span><div class="rb-track"><div class="rb-fill" style="width:24%"></div></div><span class="rb-pct">24%</span></div>
+        <div class="rb"><span>3★</span><div class="rb-track"><div class="rb-fill" style="width:6%"></div></div><span class="rb-pct">6%</span></div>
+        <div class="rb"><span>2★</span><div class="rb-track"><div class="rb-fill" style="width:1%"></div></div><span class="rb-pct">1%</span></div>
+        <div class="rb"><span>1★</span><div class="rb-track"><div class="rb-fill" style="width:1%"></div></div><span class="rb-pct">1%</span></div>
+      </div>
+    </div>
+    <div class="overall-rating">
+      <span class="big-score">4.9</span>
+      <div>
+        <div class="stars-row">★★★★★</div>
+        <span class="review-count">Based on 2,847 verified reviews</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fu">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-body">This is the finest bourbon I have ever had the pleasure of sitting with. The Pappy 20 is everything the legend promises — velvet, oak, and something you genuinely cannot describe until you taste it. Worth every dollar.</p>
+      <div class="rc-meta">
+        <div><div class="rc-name">James R.</div><div class="rc-product">Pappy Van Winkle 20 Year</div></div>
+        <span class="rc-verified">✓ Verified Purchase</span>
+      </div>
+    </div>
+    <div class="review-card fu">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-body">Blanton's was a birthday gift to myself and it disappeared in under a week — shared between four of us and not a drop was wasted. The single barrel character really comes through. Packaging alone is worth the price.</p>
+      <div class="rc-meta">
+        <div><div class="rc-name">Sarah M.</div><div class="rc-product">Blanton's Original Single Barrel</div></div>
+        <span class="rc-verified">✓ Verified Purchase</span>
+      </div>
+    </div>
+    <div class="review-card fu">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-body">George T. Stagg hits different when you know what you're drinking. Full proof, no nonsense. I added a few drops of water and the whole thing opened up into something extraordinary. My new benchmark for what bourbon can be.</p>
+      <div class="rc-meta">
+        <div><div class="rc-name">Mike T.</div><div class="rc-product">George T. Stagg</div></div>
+        <span class="rc-verified">✓ Verified Purchase</span>
+      </div>
+    </div>
+    <div class="review-card fu">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-body">Elijah Craig is my daily pour and I refuse to change that. It punches well above its price — rich caramel, a beautiful toasted oak note on the finish, and zero burn. Ordered three bottles to keep one for the year.</p>
+      <div class="rc-meta">
+        <div><div class="rc-name">Emily K.</div><div class="rc-product">Elijah Craig Small Batch</div></div>
+        <span class="rc-verified">✓ Verified Purchase</span>
+      </div>
+    </div>
+    <div class="review-card fu">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-body">Angel's Envy was recommended to me by a friend and I've now bought it four times. The port barrel finish is subtle but unmistakable — a fruit note that lingers long after you've put the glass down. Exceptional.</p>
+      <div class="rc-meta">
+        <div><div class="rc-name">Robert H.</div><div class="rc-product">Angel's Envy Bourbon</div></div>
+        <span class="rc-verified">✓ Verified Purchase</span>
+      </div>
+    </div>
+    <div class="review-card fu">
+      <div class="rc-stars">★★★★☆</div>
+      <p class="rc-body">Shipping was fast, packaging was immaculate, and the Maker's Mark came perfectly sealed with the red wax intact. Solid everyday bourbon. Smooth enough for a beginner, complex enough that I never get tired of it.</p>
+      <div class="rc-meta">
+        <div><div class="rc-name">Linda C.</div><div class="rc-product">Maker's Mark Bourbon</div></div>
+        <span class="rc-verified">✓ Verified Purchase</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════════════════ -->
+<section class="faq-section">
+  <div class="faq-grid">
+    <div class="faq-intro fu">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered.</h2>
+      <p>Everything you need to know about ordering, shipping, and storing your collection. Can't find what you're looking for?</p>
+      <button class="faq-contact">Contact Us →</button>
+    </div>
+    <div class="faq-items fu">
+      <div class="faq-item">
+        <button class="faq-q">Do you ship nationwide? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes — we ship to all 50 states via FedEx and UPS. Delivery requires an adult signature (21+) at the door. Most orders arrive within 2–4 business days.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are the bottles authentic? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Absolutely. All bottles are sourced directly from licensed distributors and distilleries. Every allocated bottle comes with a certificate of authenticity and tamper-evident seal.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How should I store my bourbon? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Store upright in a cool, dark place away from direct sunlight — ideally between 60°F and 65°F. Avoid temperature swings. Once opened, consume within 1–2 years for peak flavor.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are allocated bottles like Pappy guaranteed? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Allocated bottles are sold on a first-come, first-served basis and cannot be guaranteed. Join our newsletter for early access notifications before bottles go live on the site.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer gift wrapping? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes — complimentary premium gift packaging is available on all orders. Add a personalized handwritten note at checkout. We also offer curated gift sets for special occasions.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's your return policy? <span class="faq-icon">+</span></button>
+        <div class="faq-a">We accept returns of unopened bottles in original packaging within 30 days of delivery. Damaged or incorrect items are replaced free of charge — contact us within 48 hours of receipt.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ════════════════════════════════════ -->
+<section class="newsletter-section">
+  <div class="nl-inner fu">
+    <span class="eyebrow" style="justify-content:center;">Stay in the Reserve</span>
+    <h2>Early access. Rare allocations.<br>No noise.</h2>
+    <p>14,800+ members receive exclusive first access to rare bottles, distillery events, and limited releases — before anyone else.</p>
+    <form class="nl-form" id="nl-form" onsubmit="return handleNl(event)">
+      <input class="nl-input" type="email" placeholder="your@email.com" required id="nl-email">
+      <button class="nl-btn" type="submit">Join the Reserve</button>
+    </form>
+    <p class="nl-success" id="nl-success">You're in. Welcome to the Reserve. ✦</p>
+    <p class="nl-note">No spam. Unsubscribe anytime. We take your inbox as seriously as our barrels.</p>
+    <div class="nl-social">
+      <a href="#" title="Instagram">IG</a>
+      <a href="#" title="Facebook">FB</a>
+      <a href="#" title="X / Twitter">X</a>
+      <a href="#" title="YouTube">YT</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════ -->
+<footer>
+  <div class="f-grid">
+    <div>
+      <div class="f-brand">Blackwood Reserve</div>
+      <p class="f-desc">Curating the finest American bourbons since 1887. Expert selection, white-glove delivery, and a lifelong passion for the barrel.</p>
+    </div>
+    <div>
+      <p class="f-h">Shop</p>
+      <ul class="f-links">
+        <li><a href="#">Rare &amp; Allocated</a></li>
+        <li><a href="#">Single Barrel</a></li>
+        <li><a href="#">Small Batch</a></li>
+        <li><a href="#">Everyday Pours</a></li>
+        <li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-h">Company</p>
+      <ul class="f-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Distillery</a></li>
+        <li><a href="#">Barrel Program</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-h">Support</p>
+      <ul class="f-links">
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Find a Retailer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Blackwood Reserve. All rights reserved.</span>
+    <span>Please drink responsibly · Must be 21+ to purchase</span>
+  </div>
+</footer>
+
+<!-- Cart -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="d-head"><h3>Your Order</h3><button class="d-close" id="cart-close">✕</button></div>
+  <div class="d-body" id="d-body">
+    <div class="d-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Your cart is empty.<br>Add a bottle to begin.</p>
+    </div>
+  </div>
+  <div class="d-foot" id="d-foot" style="display:none">
+    <div class="d-row"><span>Subtotal</span><span id="d-sub">$0</span></div>
+    <div class="d-row"><span>Shipping</span><span>Free</span></div>
+    <div class="d-total"><span class="lbl">Total</span><span class="amt" id="d-total-val">$0</span></div>
+    <button class="btn-checkout">Proceed to Checkout →</button>
+    <p class="d-note">Free shipping · Adult signature required · 2–4 business days</p>
+  </div>
+</div>
+
+<!-- Bottle Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-img"><img id="modal-img" src="" alt=""></div>
+    <div class="modal-info">
+      <span class="badge" id="modal-badge"></span>
+      <h3 id="modal-name"></h3>
+      <div class="m-price" id="modal-price"></div>
+      <p id="modal-desc"></p>
+      <div class="modal-specs" id="modal-specs"></div>
+      <button class="modal-add-cart" id="modal-add-cart">Add to Cart →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ PRODUCTS ════════════════════════════════════════ */
+const PRODUCTS = [
+  {id:0,img:'images/1.jpg',name:'Pappy Van Winkle 20 Year',
+   desc:'Ultra-rare wheated bourbon aged two full decades in white oak. The pinnacle of American whiskey craft — allocated, coveted, and legendary.',
+   price:3999,badge:'Rare Find',badgeClass:'badge-rare',
+   specs:{'Age':'20 Years','ABV':'45.2%','Type':'Wheated Bourbon','Distillery':'Buffalo Trace','Region':'Kentucky'}},
+  {id:1,img:'images/2.jpg',name:"Blanton's Original Single Barrel",
+   desc:"The world's first commercially marketed single barrel bourbon. Iconic horse-stopper cork and a complex honey-citrus character.",
+   price:149,badge:"Collector's Pick",badgeClass:'badge-col',
+   specs:{'Age':'6-8 Years','ABV':'46.5%','Type':'Single Barrel','Distillery':'Buffalo Trace','Region':'Kentucky'}},
+  {id:2,img:'images/3.jpg',name:'George T. Stagg',
+   desc:'Uncut, unfiltered Buffalo Trace Antique Collection. Barrel proof intensity with oak, dark fruit, and a warming finish.',
+   price:899,badge:"Collector's Pick",badgeClass:'badge-col',
+   specs:{'Age':'15+ Years','ABV':'~65%','Type':'Barrel Proof','Distillery':'Buffalo Trace','Region':'Kentucky'}},
+  {id:3,img:'images/4.jpg',name:'Elijah Craig Small Batch',
+   desc:'The original small batch bourbon. Rich caramel, vanilla, and toasted oak — a genuine benchmark at an everyday price.',
+   price:34.99,badge:'Small Batch',badgeClass:'badge-small',
+   specs:{'Age':'12 Years','ABV':'47%','Type':'Small Batch','Distillery':'Heaven Hill','Region':'Kentucky'}},
+  {id:4,img:'images/5.jpg',name:"Angel's Envy Bourbon",
+   desc:'Finished in Ruby Port wine barrels from Portugal. Smooth with notes of vanilla, fruits, and maple.',
+   price:54.99,badge:'Award Winner',badgeClass:'badge-award',
+   specs:{'Age':'4-6 Years','ABV':'43.3%','Type':'Port Barrel Finish','Distillery':"Angel's Envy",'Region':'Kentucky'}},
+  {id:5,img:'images/6.jpg',name:"Maker's Mark Bourbon",
+   desc:'Handcrafted in small batches with red winter wheat. Smooth and approachable, finished by hand with the iconic red wax.',
+   price:29.99,badge:'Classic',badgeClass:'badge-classic',
+   specs:{'Age':'6 Years','ABV':'45%','Type':'Wheated Bourbon','Distillery':"Maker's Mark",'Region':'Kentucky'}},
+  {id:6,img:'images/7.jpg',name:'Wild Turkey Bourbon',
+   desc:'Bold, full-bodied Kentucky straight bourbon at 101 proof. Aged longer, entered at lower proof. A true American staple.',
+   price:24.99,badge:'Classic',badgeClass:'badge-classic',
+   specs:{'Age':'6-8 Years','ABV':'50.5%','Type':'Kentucky Straight','Distillery':'Wild Turkey','Region':'Kentucky'}},
+  {id:7,img:'images/8.jpg',name:'Jim Beam Black Extra-Aged',
+   desc:'Double-aged for extra character. Richer, smoother, and more complex than the standard expression — exceptional value.',
+   price:26.99,badge:'Classic',badgeClass:'badge-classic',
+   specs:{'Age':'8 Years','ABV':'43%','Type':'Kentucky Straight','Distillery':'Jim Beam','Region':'Kentucky'}}
+];
+
+/* ── Render cards ──────────────────────────────────── */
+const grid = document.getElementById('p-grid');
+PRODUCTS.forEach(p => {
+  const fp = p.price >= 100
+    ? '$'+p.price.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})
+    : '$'+p.price.toFixed(2);
+  const c = document.createElement('article');
+  c.className = 'p-card';
+  c.innerHTML = `
+    <div class="p-thumb">
+      <span class="badge ${p.badgeClass}">${p.badge}</span>
+      <div class="p-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+    </div>
+    <div class="p-info">
+      <div class="p-name">${p.name}</div>
+      <p class="p-desc">${p.desc}</p>
+      <div class="p-price-row">
+        <span class="p-price">${fp}</span>
+        <span class="p-vol">${p.specs.ABV}</span>
+      </div>
+      <div class="p-btns">
+        <button class="btn-view" data-id="${p.id}">View Bottle</button>
+        <button class="btn-cart" data-id="${p.id}"><span>Add to Cart</span></button>
+      </div>
+    </div>`;
+  grid.appendChild(c);
+});
+document.querySelectorAll('.btn-view').forEach(b => b.addEventListener('click', () => openModal(+b.dataset.id)));
+document.querySelectorAll('.btn-cart').forEach(b => b.addEventListener('click', () => addToCart(+b.dataset.id, b)));
+
+/* ══ EXPANSION HERO ══════════════════════════════════ */
+const mediaBx   = document.getElementById('media-box');
+const heroBg    = document.getElementById('hero-bg');
+const titleL    = document.getElementById('title-l');
+const titleR    = document.getElementById('title-r');
+const taglineEl = document.getElementById('hero-tagline');
+const hintEl    = document.getElementById('scroll-hint-text');
+const pulseEl   = document.getElementById('scroll-pulse');
+const darkenEl  = document.getElementById('media-darken');
+const videoEl   = document.getElementById('bottle-video');
+const loadingEl = document.getElementById('loading');
+
+let prog = 0, expanded = false, tY0 = 0;
+let isMobile = window.innerWidth < 768;
+window.addEventListener('resize', () => { isMobile = window.innerWidth < 768; });
+
+function renderHero() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const sw = isMobile ? 260 : 320, sh = isMobile ? 360 : 430;
+  const w = sw + prog * (vw - sw), h = sh + prog * (vh - sh);
+  mediaBx.style.width        = w + 'px';
+  mediaBx.style.height       = h + 'px';
+  mediaBx.style.borderRadius = (14 * (1 - prog)) + 'px';
+  mediaBx.style.boxShadow    = `0 ${20*(1-prog)}px ${80*(1-prog)}px rgba(0,0,0,${.55*(1-prog)})`;
+  heroBg.style.opacity       = 1 - prog;
+  darkenEl.style.opacity     = Math.max(0, .35 - prog * .35);
+  const tx = prog * (isMobile ? 200 : 155);
+  titleL.style.transform     = `translateX(-${tx}vw)`;
+  titleR.style.transform     = `translateX(${tx}vw)`;
+  const a = Math.max(0, 1 - prog * 2);
+  taglineEl.style.opacity    = a;
+  taglineEl.style.transform  = `translateX(-${tx*.5}vw)`;
+  hintEl.style.opacity       = a;
+  hintEl.style.transform     = `translateX(${tx*.5}vw)`;
+  pulseEl.style.opacity      = a;
+}
+
+function onWheel(e) {
+  if (expanded) {
+    if (e.deltaY < 0 && window.scrollY <= 5) {
+      expanded = false;
+      document.body.style.overflow = 'hidden';
+      e.preventDefault();
+    }
+    return;
+  }
+  e.preventDefault();
+  prog = Math.min(1, Math.max(0, prog + e.deltaY * 0.001));
+  if (prog >= 1) { expanded = true; document.body.style.overflow = ''; }
+  renderHero();
+}
+function onTouchStart(e) { tY0 = e.touches[0].clientY; }
+function onTouchMove(e) {
+  if (!tY0) return;
+  const dY = tY0 - e.touches[0].clientY;
+  if (expanded && dY < -20 && window.scrollY <= 5) {
+    expanded = false; document.body.style.overflow = 'hidden';
+    e.preventDefault(); return;
+  }
+  if (!expanded) {
+    e.preventDefault();
+    prog = Math.min(1, Math.max(0, prog + dY * (dY < 0 ? 0.008 : 0.005)));
+    if (prog >= 1) { expanded = true; document.body.style.overflow = ''; }
+    renderHero(); tY0 = e.touches[0].clientY;
+  }
+}
+function onTouchEnd() { tY0 = 0; }
+
+window.addEventListener('scroll', () => { if (!expanded) window.scrollTo(0, 0); });
+window.addEventListener('wheel',      onWheel,      { passive: false });
+window.addEventListener('touchstart', onTouchStart, { passive: false });
+window.addEventListener('touchmove',  onTouchMove,  { passive: false });
+window.addEventListener('touchend',   onTouchEnd);
+
+document.body.style.overflow = 'hidden';
+renderHero();
+
+/* Video ready */
+function videoReady() { loadingEl.classList.add('hidden'); }
+if (videoEl.readyState >= 2) videoReady();
+else {
+  videoEl.addEventListener('canplay',    videoReady, { once: true });
+  videoEl.addEventListener('loadeddata', videoReady, { once: true });
+}
+setTimeout(() => loadingEl.classList.add('hidden'), 5000);
+
+/* ══ GSAP ANIMATIONS ════════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+/* Hero title entrance */
+gsap.set([titleL, titleR], { opacity:0, y:20 });
+gsap.timeline({ delay: 0.6 })
+  .to(titleL,   { opacity:1, y:0, duration:.9, ease:'power3.out' })
+  .to(titleR,   { opacity:1, y:0, duration:.9, ease:'power3.out' }, '-=0.6')
+  .to(taglineEl,{ opacity:1,      duration:.7, ease:'power2.out' }, '-=0.4')
+  .to(hintEl,   { opacity:1,      duration:.7, ease:'power2.out' }, '-=0.5')
+  .to(pulseEl,  { opacity:1,      duration:.6, ease:'power2.out' }, '-=0.4');
+
+/* Stat counters animate up */
+ScrollTrigger.batch('.stats-bar .stat', {
+  start: 'top 90%',
+  onEnter(els) {
+    gsap.to(els, { opacity:1, y:0, duration:.8, stagger:.1, ease:'power3.out' });
+  }
+});
+
+/* Generic fade-up batch for all .fu elements */
+ScrollTrigger.batch('.fu:not(.stats-bar .stat)', {
+  start: 'top 86%',
+  onEnter(els) {
+    gsap.to(els, { opacity:1, y:0, duration:.9, stagger:.1, ease:'power3.out' });
+  }
+});
+
+/* Product cards */
+ScrollTrigger.batch('.p-card', {
+  start: 'top 88%',
+  onEnter(els) {
+    gsap.to(els, { opacity:1, y:0, duration:.85, ease:'power3.out', stagger:.07 });
+  }
+});
+
+ScrollTrigger.refresh();
+
+/* ══ FAQ ACCORDION ══════════════════════════════════ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ══ NEWSLETTER ════════════════════════════════════ */
+function handleNl(e) {
+  e.preventDefault();
+  document.getElementById('nl-form').style.display = 'none';
+  document.getElementById('nl-success').style.display = 'block';
+  return false;
+}
+
+/* ══ MODAL ══════════════════════════════════════════ */
+let activeProduct = null;
+function openModal(id) {
+  const p = PRODUCTS[id]; activeProduct = p;
+  const fp = p.price >= 100
+    ? '$'+p.price.toLocaleString('en-US',{minimumFractionDigits:0})
+    : '$'+p.price.toFixed(2);
+  document.getElementById('modal-img').src            = p.img;
+  document.getElementById('modal-name').textContent   = p.name;
+  document.getElementById('modal-price').textContent  = fp;
+  document.getElementById('modal-desc').textContent   = p.desc;
+  const badge = document.getElementById('modal-badge');
+  badge.textContent = p.badge; badge.className = `badge ${p.badgeClass}`;
+  document.getElementById('modal-specs').innerHTML =
+    Object.entries(p.specs).map(([k,v]) =>
+      `<div class="modal-spec"><span class="k">${k}</span><span class="v">${v}</span></div>`
+    ).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = expanded ? '' : 'hidden';
+}
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+document.getElementById('modal-add-cart').addEventListener('click', () => {
+  if (activeProduct) { addToCart(activeProduct.id, null); closeModal(); }
+});
+
+/* ══ CART ════════════════════════════════════════════ */
+const cart = {};
+function addToCart(id, btnEl) {
+  const p = PRODUCTS[id];
+  cart[id] = cart[id] ? {...cart[id], qty: cart[id].qty+1} : {...p, qty:1};
+  if (btnEl) {
+    const sp = btnEl.querySelector('span');
+    sp.textContent = 'Added ✓'; btnEl.style.pointerEvents = 'none';
+    gsap.fromTo(sp,{y:-7,opacity:0},{y:0,opacity:1,duration:.3,ease:'back.out(2)'});
+    setTimeout(() => { sp.textContent = 'Add to Cart'; btnEl.style.pointerEvents = ''; }, 1600);
+  }
+  gsap.fromTo('#cart-badge',{scale:1.7},{scale:1,duration:.45,ease:'back.out(2)'});
+  renderCart(); openCart();
+}
+function openCart() {
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  document.body.style.overflow = expanded ? '' : 'hidden';
+}
+document.getElementById('cart-open').addEventListener('click', openCart);
+document.getElementById('cart-close').addEventListener('click', closeCart);
+document.getElementById('overlay').addEventListener('click', closeCart);
+
+function renderCart() {
+  const items = Object.values(cart);
+  const total = items.reduce((s,v) => s+v.price*v.qty, 0);
+  const count = items.reduce((s,v) => s+v.qty, 0);
+  document.getElementById('cart-badge').textContent = count;
+  const ft = '$'+total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('d-sub').textContent       = ft;
+  document.getElementById('d-total-val').textContent = ft;
+  const body = document.getElementById('d-body'), foot = document.getElementById('d-foot');
+  if (!items.length) {
+    body.innerHTML = `<div class="d-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>Your cart is empty.<br>Add a bottle to begin.</p></div>`;
+    foot.style.display = 'none'; return;
+  }
+  foot.style.display = '';
+  body.innerHTML = items.map(item => {
+    const fp = '$'+item.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    return `<div class="ci">
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}"></div>
+      <div><div class="ci-name">${item.name}</div><div class="ci-price">${fp} each</div>
+      <div class="ci-qty"><button onclick="changeQty(${item.id},-1)">−</button><span class="n">${item.qty}</span><button onclick="changeQty(${item.id},1)">+</button></div></div>
+      <button class="ci-rm" onclick="removeItem(${item.id})">✕</button></div>`;
+  }).join('');
+}
+function changeQty(id,d){if(!cart[id])return;cart[id].qty+=d;if(cart[id].qty<=0)delete cart[id];renderCart();}
+function removeItem(id){delete cart[id];renderCart();}
+renderCart();
+</script>
+</body>
+</html>
